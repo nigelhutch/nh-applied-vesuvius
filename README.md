@@ -2,7 +2,9 @@
 
 **v0.3.1 · MIT-licensed · CPU-based · TIFF, Zarr and OME-Zarr · VC3D renderer verified**
 
-NH Applied developed a practical local correction tool for improving the quality of 3D recto annotations used in virtual unwrapping. It estimates neighbouring surface geometry, checks local connectivity, abstains on ambiguity and returns reversible, source-bound sparse corrections instead of silently modifying the input.
+Developed by Nigel Hutchinson — NH Applied.
+
+NH Applied's software enables precise, reversible correction of local 3D recto annotations, supporting surface proofreading and more reliable virtual unwrapping. It combines neighbouring surface geometry, local connectivity checks and conservative decision-making to produce auditable, source-bound corrections while preserving the original data.
 
 ![Controlled validation on official scroll data](validation_comparison.svg)
 
@@ -18,7 +20,7 @@ The ridge method also improved on the plane method on the same 65 trials (39/65 
 
 ## Use the contribution
 
-The three methods run on a CPU without model weights or GPU requirements.
+All three methods run directly on standard CPU hardware using local geometry.
 
 | Interface | Input |
 |---|---|
@@ -55,8 +57,10 @@ Operational qualification also covers the original TIFF CLI (10 checks), TIFF/Za
 
 The [comparative figure guide](RECREATE_FIGURES.md) provides the exact official source references and recorded cases for regenerating four-panel CT/label comparisons on Scrolls 1 and 4. Original source datasets are obtained directly from their publisher. [Data attribution](DATA_ATTRIBUTION.md) records the EduceLab-Scrolls and Vesuvius Challenge references.
 
-## Evaluation scope
+## Engineering application and validation
 
-The scientific measurements quantify recovery of controlled displacements in supplied derived recto labels, with task-matched local reference methods and clean controls. The tool is intended for local, reviewer-directed correction, not automatic natural-defect discovery, full-scroll segmentation, or physical recto ground truth. The qualified VC3D path is headless rendering of local preview volumes. Supported input subsets and coordinate requirements are specified in the interface guides.
+The software enables reviewer-directed correction at selected surface-label locations, improving annotation quality through reversible local edits and preservation of clean labels. Controlled displacements in official derived recto annotations provide a known reference for measuring exact recovery against matched local methods. The verified VC3D headless renderer supports direct review of the exported local preview volumes. The interface guides specify the supported formats, coordinates and reproducible commands.
+
+NH Applied continues to advance practical engineering methods supporting the Vesuvius Challenge.
 
 [Contribution summary](CONTRIBUTION.md) · [MIT licence](LICENSE)

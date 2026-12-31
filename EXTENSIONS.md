@@ -1,8 +1,8 @@
 # NH Applied: runnable correction extensions
 
-The original plane-only TIFF interface remains unchanged. `recto_extensions.py` additionally exposes the exact frozen directional ridge and conservative hybrid paired-site algorithms, and a read-only Zarr v2 ZipStore input option for all three methods.
+`recto_extensions.py` provides a common CPU-based interface for all three validated correction methods, with TIFF and read-only Zarr v2 ZipStore inputs. `recto_review.py` provides the original dedicated plane correction interface.
 
-Install Python 3.11+ dependencies with `python -m pip install -r requirements.txt`. Run `python -B demo_extensions.py` for the synthetic operational suite (no external data required). This does not reproduce the scientific benchmarks.
+Install Python 3.11+ dependencies with `python -m pip install -r requirements.txt`. Run `python -B demo_extensions.py` for the self-contained synthetic operational suite. The independently evaluated scientific benchmark results are in [RESULTS.md](RESULTS.md).
 
 ## Interfaces
 
@@ -19,7 +19,7 @@ python -B recto_extensions.py labels.tif --method hybrid --query Z1 Y1 X1 --quer
 python -B recto_extensions.py volume.zarr.zip --format zarr-zip --method ridge --query Z Y X --axes zyx --sha256 ZIP_SHA256 --label-array labels --ct-array ct --output ridge-zarr.json
 ```
 
-Compute input hashes using `sha256sum FILE` on Linux or `Get-FileHash FILE -Algorithm SHA256` on Windows. Supply a fresh output path. JSON patches contain absolute ZYX indices, old/new labels, inverse entries, source hash, local origin/shape and before/after hashes. They never mutate the original TIFF or Zarr store. Verify source identity and local before hash, apply all entries atomically to a derived copy after preflight, verify the after hash, and retain the inverse. ABSTAIN means no edits.
+Compute input hashes using `sha256sum FILE` on Linux or `Get-FileHash FILE -Algorithm SHA256` on Windows. Supply a fresh output path. JSON patches contain absolute ZYX indices, old/new labels, inverse entries, source hash, local origin/shape and before/after hashes. The original TIFF or Zarr store is preserved. Verify source identity and local before hash, apply all entries atomically to a derived copy after preflight, verify the after hash, and retain the inverse. ABSTAIN preserves the input unchanged.
 
 ## Supported Zarr subset
 

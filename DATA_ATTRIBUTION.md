@@ -2,9 +2,9 @@
 
 Data used in preparation of this contribution were obtained from the EduceLab-Scrolls dataset and Vesuvius Challenge derived recto annotations. Cite Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023), EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT, https://doi.org/10.48550/arXiv.2304.02084 . Credit @richi, the Vesuvius Challenge contributors, and the villa voxelisation, proofreading and EDT/Frangi tools: https://github.com/ScrollPrize/villa .
 
-Publisher archive: https://dl.ash2txt.org/datasets/seg-derived-recto-surfaces/ . Terms: https://dl.ash2txt.org/LICENSE.txt . Use publisher-provided access and observe source terms. No original data are included in this release. The MIT licence applies only to the original NH Applied contribution.
+Publisher archive: https://dl.ash2txt.org/datasets/seg-derived-recto-surfaces/ . Terms: https://dl.ash2txt.org/LICENSE.txt . Use publisher-provided access and observe source terms. Obtain the original data directly from the publisher. NH Applied's original contribution is released under the MIT licence; the source datasets retain their publisher terms.
 
-For each sample ID below, the official CT file is imagesTr/<sample>_0000.tif and the paired label is labelsTr/<sample>.tif, relative to the archive above. SHA-256 values identify locally retained source bytes; no publisher digest was supplied.
+For each sample ID below, the official CT file is imagesTr/<sample>_0000.tif and the paired label is labelsTr/<sample>.tif, relative to the archive above. The listed SHA-256 values are locally computed identities of the retained source bytes.
 
 | Plane-only and operational demo sample | CT SHA-256 | Label SHA-256 |
 |---|---|---|

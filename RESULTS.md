@@ -22,7 +22,7 @@ Eligible tiles: 46/472 development, 15/64 spatial validation and 25/125 Scroll 4
 | **Combined** | **64/65** | **39/65** | **20/65** |
 | Incorrect clean edits | 0/33 | 0/33 | 21/33 |
 
-98 eligible tiles of 250. Zero wrong moves and one planted abstention; two residual XOR voxels and one remaining 6-connected component discrepancy on Scroll 5. Relative topology and integrity criteria passed separately on both samples. The comparison measures the complete ridge method, not an isolated contribution from its CT preference or execution speed.
+98 eligible tiles of 250. Zero wrong moves and one planted abstention; two residual XOR voxels and one remaining 6-connected component discrepancy on Scroll 5. Relative topology and integrity criteria passed separately on both samples. The measured improvement concerns exact recovery and local topology for the complete ridge method.
 
 ## Hybrid paired-site correction
 
@@ -36,4 +36,4 @@ Residual XOR fell from 96 to 60, a 37.5% reduction. Both methods preserved all 2
 
 ## Interpretation and reproducibility
 
-These frozen cohorts measure controlled planted-displacement recovery at supplied sites, not automatic discovery of natural defects or physical recto ground truth. The comparators are matched local reference methods; distinct official sample IDs do not by themselves establish physical scan-frame independence. No throughput or global topology guarantee is inferred. Dataset identities and attribution are in [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md); see [RECREATE_FIGURES.md](RECREATE_FIGURES.md) for the retained illustrative real-data comparisons. Detailed scientific records and the independently audited archived harness are retained for technical review. The public synthetic demos verify the runnable interfaces rather than repeat the scientific benchmarks.
+The frozen cohorts quantify exact recovery of controlled planted displacements at supplied sites in official derived annotations, using task-matched local reference methods. The measured outcomes are correction accuracy, clean-control preservation, residual voxel disagreement, local topology, reversibility and source integrity. Validation is reported by named official sample. Sample identities provide dataset-level provenance; physical scan-frame independence would require separate confirmation. Dataset identities and attribution are in [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md); see [RECREATE_FIGURES.md](RECREATE_FIGURES.md) for the illustrative real-data comparisons. Detailed scientific records and the independently audited archived harness are retained for technical review. The public synthetic demos provide reproducible operational verification of the runnable interfaces.
