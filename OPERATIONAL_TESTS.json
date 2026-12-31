@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic operational qualification only; not new scientific validation",
+  "environment": {
+    "os": "Linux",
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "pillow": "12.3.0"
+  },
+  "extension_checks": [
+    "plane tiff exact correction and inverse",
+    "plane tiff clean abstention",
+    "plane zarr-zip exact correction and inverse",
+    "plane zarr-zip clean abstention",
+    "ridge tiff exact correction and inverse",
+    "ridge tiff clean abstention",
+    "ridge zarr-zip exact correction and inverse",
+    "ridge zarr-zip clean abstention",
+    "hybrid tiff exact correction and inverse",
+    "hybrid tiff clean abstention",
+    "hybrid zarr-zip exact correction and inverse",
+    "hybrid zarr-zip clean abstention",
+    "cross-chunk and edge-chunk byte parity",
+    "missing metadata refused",
+    "axes metadata refused",
+    "bad source digest refused",
+    "incomplete context refused",
+    "duplicate pair refused",
+    "stale CAS refused",
+    "nonbinary label refused",
+    "source bytes unchanged",
+    "CLI and no overwrite"
+  ],
+  "renderer_checks": [
+    "synthetic panel reconstruction",
+    "PNG decode/dimensions",
+    "overwrite refused",
+    "source hashes unchanged"
+  ],
+  "tested_sha256": {
+    "recto_extensions.py": "b6b0b55c175ca158b90f533f7947695a46120577053f60c720d8cc7fc0b4297c",
+    "demo_extensions.py": "22ea0582b539550a4ae83aa000e5af593a1e3b29fc40fe1183fdc7f9cc8c97c9",
+    "render_comparisons.py": "c2f468c03c36754fcb645ed48cbad38db9f9f5fb2a7ac6636e2d0545623d6d62"
+  },
+  "limits": "Zarr v2 fixture convention, not external Zarr runtime interoperability. No scientific replay, no Windows qualification claimed."
+}

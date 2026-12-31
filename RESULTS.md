@@ -22,11 +22,11 @@ Eligibility: development 46/472 tiles; spatial validation 15/64; Scroll 4 25/125
 | Combined | 64/65 | 39/65 | 20/65 |
 | Incorrect clean edits | 0/33 | 0/33 | 21/33 |
 
-98 eligible of 250 tiles; 152 ineligible. Zero wrong moves, one planted abstention, two residual XOR voxels, and one remaining 6-connected component discrepancy on Scroll 5. Relative topology and integrity criteria passed separately on both samples. A separate matched development ablation found no incremental benefit from the CT preference coefficient on that sample. No isolated CT benefit or performance-speed claim. Ridge is not included as a runnable feature in this release.
+98 eligible of 250 tiles; 152 ineligible. Zero wrong moves, one planted abstention, two residual XOR voxels, and one remaining 6-connected component discrepancy on Scroll 5. Relative topology and integrity criteria passed separately on both samples. A separate matched development ablation found no incremental benefit from the CT preference coefficient on that sample. No isolated CT benefit or performance-speed claim. Ridge is now runnable via recto_extensions.py; frozen algorithm and scientific evidence are unchanged.
 
 ## Hybrid paired-site repair — separate validated research extension
 
-Frozen validation: 21/34 vs 10/34 on Scroll 1; 6/10 vs 5/10 on Scroll 5; combined 27/44 vs 15/44 for matched independent proposals. Residual XOR 60 vs 96, zero wrong moves and 0/25 clean edits for both arms. All seven predeclared checks passed separately on both samples. Eligibility 69/250 tiles; hybrid slower in observed same-quota executions (not an isolated benchmark). The earlier pure-joint method failed its strict gain criterion on both validation samples and is not promoted. This is a different task; do not pool its counts with single-site experiments. Hybrid is not included as a runnable feature in this release.
+Frozen validation: 21/34 vs 10/34 on Scroll 1; 6/10 vs 5/10 on Scroll 5; combined 27/44 vs 15/44 for matched independent proposals. Residual XOR 60 vs 96, zero wrong moves and 0/25 clean edits for both arms. All seven predeclared checks passed separately on both samples. Eligibility 69/250 tiles; hybrid slower in observed same-quota executions (not an isolated benchmark). The earlier pure-joint method failed its strict gain criterion on both validation samples and is not promoted. This is a different task; do not pool its counts with single-site experiments. Hybrid is now runnable via recto_extensions.py; frozen algorithm and scientific evidence are unchanged.
 
 ## Scope
 

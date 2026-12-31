@@ -1,44 +1,45 @@
 # NH Applied | Reversible recto-label correction
 
-A CPU-oriented, topology-constrained method for reviewing a supplied suspicious voxel in a binary 3D recto annotation. The method fits neighbouring surface geometry, abstains when a move is ambiguous, checks local connectivity against merges and emits a source-bound reversible sparse patch. It is designed to complement surface tracing and proofreading, not replace them.
+**Version 0.2.0 — MIT-licensed, CPU-oriented engineering contribution.**
+
+NH Applied developed a topology-constrained local correction method for reviewing suspicious voxels in binary 3D recto annotations. The method estimates surrounding surface geometry, abstains on ambiguity, checks local connectivity, and proposes source-bound reversible sparse edits. It complements surface tracing, proofreading and virtual unwrapping workflows.
+
+![Controlled validation across official scroll samples](validation_comparison.svg)
+
+## Scientific evidence
+
+| Independently evaluated frozen validation | NH Applied exact recovery | Matched local reference | Incorrect clean edits |
+|---|---:|---:|---:|
+| Plane-only, Scrolls 1 and 4 | 25/25 | 7/25 | 0/15 vs 9/15 |
+| Directional ridge, Scrolls 1 and 5 | 64/65 | 20/65 | 0/33 vs 21/33 |
+| Hybrid paired-site repair, Scrolls 1 and 5 | 27/44 | 15/44 | 0/25 both |
+
+These separate controlled validation cohorts use official derived recto labels, with original data and matched reference methods. The ridge method also outperformed the original plane-only method on the same 65 trials (64/65 vs 39/65). Do not pool the different tasks. See [RESULTS.md](RESULTS.md) for full denominators, additional controls, residual errors and provenance.
 
 ## Quick start
 
-Python 3.11+ and Pillow are required (the laboratory qualified Python 3.14.4 and Pillow 12.1.1). From this directory:
+Python 3.11+ with Pillow and NumPy; operational qualification exercised Python 3.13.5, Pillow 12.3.0 and NumPy 2.3.5. The original TIFF CLI also passed the laboratory's Python 3.14.4/Pillow 12.1.1 tests.
 
 ```sh
 python -m pip install -r requirements.txt
 python -B independent_demo_test.py
+python -B demo_extensions.py
 ```
 
-The test creates synthetic 9×9×9 TIFF fixtures in a temporary directory, checks a positive correction against an independent set oracle, exact reversal, clean abstention, source hash validation, invalid patch refusal, edge/nonbinary input rejection and source immutability. It prints a JSON result. No official data download is needed.
+The independent portable extension suite passed **22/22** synthetic operational checks across plane, ridge and hybrid proposals on both TIFF and a defined Zarr v2 ZIP subset, including exact correction, reversal, clean abstention, chunk-boundary parity, refusal of invalid inputs and source immutability. These are operational tests, separate from scientific benchmark results.
 
-For a binary multipage 8-bit grayscale TIFF with a reviewer-selected foreground query in sample-local ZYX coordinates at least three voxels from all edges:
+## Use the methods
 
-```sh
-python -B recto_review.py label.tif --query Z Y X --sha256 YOUR_FILE_SHA256 --output review.json
-```
+The original `recto_review.py` remains unchanged and works with binary multipage TIFF. The new `recto_extensions.py` exposes all three frozen methods through one interface, accepting either TIFF or a dense, uncompressed Zarr v2 ZipStore. See [EXTENSIONS.md](EXTENSIONS.md) for commands and supported format details.
 
-Replace placeholders with actual integers and the file's SHA-256. Use a fresh output filename. Output is a JSON proposal with source SHA-256, neighbourhood origin, shape, before/after hashes, absolute sample-local old/new entries and exact inverse entries. ABSTAIN means no patch. Review against the paired CT before applying to a derived copy. The local CAS helper operates on a 7³ byte buffer, not an active store; rebase coordinates, check the source and before hash, preflight old values, verify the after hash and retain the inverse. The CLI never modifies source TIFFs.
+A supplied suspect coordinate (ZYX), its source SHA-256 and complete local context are required. Ridge also requires paired CT. Hybrid uses two axially adjacent queries. Output is a JSON proposal or explicit abstention, with source identity, old/new labels, local before/after hashes and inverse edits. Inputs are never modified. Review the proposal before applying to a derived copy.
 
-## Controlled validation
+## Comparative imagery
 
-| Evaluation | Exact planted recovery | Local reference comparator | Incorrect clean edits |
-|---|---:|---:|---:|
-| Plane-only frozen validation, Scrolls 1 and 4 | 25/25 | 7/25 | 0/15 vs 9/15 |
-| Directional ridge extension, Scrolls 1 and 5 | 64/65 | 20/65 | 0/33 vs 21/33 |
-| Hybrid paired-site extension, Scrolls 1 and 5 | 27/44 | 15/44 | 0/25 for both |
+The public chart visualises independently measured real-data trial counts. [RECREATE_FIGURES.md](RECREATE_FIGURES.md) provides source links, exact sample hashes and a tested local renderer to reconstruct four-panel comparisons from retained Scroll 1 and Scroll 4 records. Original CT/label data and derived pixel panels are not redistributed. The renderer reconstructs recorded edits, not a new evaluation.
 
-The runnable interface in this release is the frozen plane-only method. Ridge and hybrid are separate research extensions, not features of this CLI. The original plane method is also evaluated against ridge on the same later 65 trials, recovering 39/65. See RESULTS.md for complete relevant denominators, study scope, residual errors and provenance. These are controlled planted-displacement tests, not natural defect discovery or physical recto ground truth.
+## Scope
 
-## Method and limits
+This contribution concerns controlled planted-displacement recovery at supplied sites on official derived annotations, not automated natural-error discovery or physical recto ground truth. The comparison is against task-matched local reference methods, not all production surface solvers. The Zarr reader supports a specific v2 ZIP subset; arbitrary codecs, native VC3D, tifxyz and full OME-Zarr integration are not claimed. The frozen algorithms are unchanged.
 
-The frozen plane algorithm uses 13 unoriented primitive normals, exact rational fitting, radius 2, a minimum of six supporting points, a unique minimiser with normalised variance ≤0.5, a unique strictly closer axial target and a local boundary-component gate. No CT or model is needed for the plane-only proposal. The local gate rejects mergers of previously separate boundary-connected groups; it is not a universal topology guarantee. The official paired-TIFF operational demonstration safely abstained at a supplied site. Native VC3D/OME-Zarr/tifxyz integration is not claimed.
-
-## Data and attribution
-
-Official data: https://dl.ash2txt.org/datasets/seg-derived-recto-surfaces/ . The data used in this research were obtained from the EduceLab-Scrolls dataset and Vesuvius Challenge derived recto annotations. See DATA_ATTRIBUTION.md. Original scientific inputs are referenced by source URL and SHA-256, not redistributed. This repository contains original code, synthetic fixtures generated by the test, and aggregate research results, not original CT or label data.
-
-## Licence
-
-MIT for the original NH Applied software and original documentation in this release. This licence does not apply to external data, third-party software or unrelated NH Applied assets. See LICENSE.
+Data used in preparation were obtained from the EduceLab-Scrolls dataset and Vesuvius Challenge derived recto annotations. See [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md) for official sources and citation. The MIT licence applies only to the original NH Applied contribution, not external datasets or unrelated software.

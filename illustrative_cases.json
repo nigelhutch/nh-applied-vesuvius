@@ -1,0 +1,104 @@
+{
+  "scroll1": {
+    "sample": "s1_z3456_y2496_x3264",
+    "scope": "illustrative retained Scroll 1 cases",
+    "ct_sha256": "64c6182c3430a8229be017f0df4b2fbc2f1e376870da2b68710d06b420d74899",
+    "label_sha256": "fa5637d42c61a1c6cac312bed501364e724c8f86e2678a90da138d011d391dd3",
+    "retained_record_sha256": "538ac7e836c43cf5f092a2d7bc6273733728beff549a1500cd083817b60d4a5c",
+    "cases": [
+      {
+        "kind": "planted",
+        "source": [
+          131,
+          18,
+          27
+        ],
+        "query": [
+          131,
+          19,
+          27
+        ],
+        "candidate": [
+          131,
+          18,
+          27
+        ],
+        "baseline": [
+          131,
+          20,
+          27
+        ]
+      },
+      {
+        "kind": "clean",
+        "source": [
+          131,
+          44,
+          43
+        ],
+        "query": [
+          131,
+          44,
+          43
+        ],
+        "candidate": null,
+        "baseline": [
+          131,
+          44,
+          44
+        ]
+      }
+    ]
+  },
+  "scroll4": {
+    "sample": "s4_z1024_y1024_x1024",
+    "scope": "illustrative retained Scroll 4 cases",
+    "ct_sha256": "75145bb5924eef656ea8845e33cde0617774eeb615183c8ab0fccb3b72594a6e",
+    "label_sha256": "d175aa625233ab3863dc8440703e9f3e8acce5fa905e770c122e321c5209a527",
+    "retained_record_sha256": "f032edc035129ad742c85af25f8812c96e568d88ec143959f47f32acd2ae2196",
+    "cases": [
+      {
+        "kind": "planted",
+        "source": [
+          10,
+          21,
+          40
+        ],
+        "query": [
+          10,
+          21,
+          41
+        ],
+        "candidate": [
+          10,
+          21,
+          40
+        ],
+        "baseline": [
+          10,
+          21,
+          42
+        ]
+      },
+      {
+        "kind": "clean",
+        "source": [
+          8,
+          39,
+          38
+        ],
+        "query": [
+          8,
+          39,
+          38
+        ],
+        "candidate": null,
+        "baseline": [
+          8,
+          39,
+          39
+        ]
+      }
+    ]
+  }
+}
