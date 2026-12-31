@@ -1,25 +1,30 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
+  "previous_release_commit": "8ccd186bc30a4e2859f1e76582cb0f40dc30e911",
   "license": "MIT (original NH Applied contribution only)",
-  "previous_release_commit": "9c3dd38b5e2e5139011d902ba6f6da44bf6e7753",
   "files": {
     ".gitignore": "702bf5c5785dd820c3f000446966d68af6467f159851abf19c9b7df59c1f6a91",
     "DATA_ATTRIBUTION.md": "87a6182dae67c4c6620d8f16d66e11d16a5e6431fa243aecce863d3c0ef551ec",
     "EXTENSIONS.md": "00206bc7ea2dfd3d422ef8d763132b2c8ef7fd73a6f314d0cf4200d5fa0b05c7",
     "LICENSE": "21ec985614e99e70e30cdbabf677b72325f06b636b83a702c1871e8769302afd",
+    "OME_QUALIFICATION.json": "b8bea64988f47809819303c3c6745fa6ca934109525d3c87f5fb0a000fd1d5eb",
+    "OME_VC3D.md": "92d173b23f0cbc87e02a624dfb2c275830f83818fdd354b9685283cf7b62d648",
     "OPERATIONAL_TESTS.json": "6ec235e5ece1f55df5b506048707504395a8dac1e9550bd736364e1aae54d640",
-    "README.md": "eb3e02bf98c16566d793bd0f17549d5b4f862bd50fe7c290a75adf9a2d203fca",
+    "README.md": "d903ee88dd00385ce27e6d2016b2c5e9fbc8d2136b41e600be8caa5425431482",
     "RECREATE_FIGURES.md": "427b9363d6f3b9f34f1a0db8e66d735400b6efbf5f4b9725504bd6137804c5aa",
     "RESULTS.md": "a54383bee6244ac8de87cb12403ce4ef095e3d5c18fb2bb1e8f7498571583266",
     "demo_extensions.py": "22ea0582b539550a4ae83aa000e5af593a1e3b29fc40fe1183fdc7f9cc8c97c9",
+    "demo_ome.py": "e20e169d0d732ee1193e8b6521ea47997a1b68de70e5884dccd1e991b9ae8db0",
     "group_frozen.py": "f710eb76f5864540ec0b64737d979ac05bc54cb5bb7f0e59fd8b10621c49e5d5",
     "hybrid_frozen.py": "d65fabf577f0d5cc9a9249b06df87469521daeb1d4933119e62ec8acab73c6de",
     "illustrative_cases.json": "ac90075f79567303fd3eb40a705d72d896c1ce3de928e7a9791cce20f6aeda0e",
     "independent_demo_test.py": "7109ad093ab3f274de40abd225b26c502a99b066a0aab1ddc9888eac1ac5792c",
+    "ome_review.py": "ba4af24c3324db4a57647569c5c6d983115ae322501be17798ef58b50fe41927",
     "plane_frozen.py": "366791a200367dbe390ae396c4fd2829a3d9f9b34cc8da72b9e15a3bd5e4410c",
     "recto_extensions.py": "b6b0b55c175ca158b90f533f7947695a46120577053f60c720d8cc7fc0b4297c",
     "recto_review.py": "11c1df5db2764cfb1177ec86511f23bd2ad8ee79e88001787668490006ff9314",
     "render_comparisons.py": "c2f468c03c36754fcb645ed48cbad38db9f9f5fb2a7ac6636e2d0545623d6d62",
+    "requirements-ome-blosc.txt": "3c156d7bf98358c23b5f2b1a0c8dbf90d6e812269137141c9900397068092d1e",
     "requirements.txt": "d0524439f7a0da67c1283d44683e00fcc795a0657e726f22087cfcbe198f7c89",
     "ridge_frozen.py": "93f3505e18a20ac91bca90b3db99779fc4b319ccf556ddb769d12a1a612b267a",
     "ridge_zero_frozen.py": "c80d162e5ddb46a2c39ffc00d44075b8619b4dc51002e74d34f35e899a09889f",
@@ -37,10 +42,13 @@
     "hybrid_frozen.py": "d65fabf577f0d5cc9a9249b06df87469521daeb1d4933119e62ec8acab73c6de"
   },
   "operational_tests": {
-    "extension_checks": 22,
-    "renderer_checks": 4,
-    "scope": "synthetic only",
-    "test_environment": "Python 3.13.5, NumPy 2.3.5, Pillow 12.3.0"
+    "v020_extension_checks": 22,
+    "v020_renderer_checks": 4,
+    "ngff_checks": 48,
+    "ngff_test_sha256": "b8bea64988f47809819303c3c6745fa6ca934109525d3c87f5fb0a000fd1d5eb",
+    "ngff_code_sha256": "ba4af24c3324db4a57647569c5c6d983115ae322501be17798ef58b50fe41927",
+    "ngff_test_code_sha256": "e20e169d0d732ee1193e8b6521ea47997a1b68de70e5884dccd1e991b9ae8db0",
+    "scope": "synthetic; actual VC3D runtime not tested"
   },
-  "scientific_results": "Retained; no retuning or replay"
+  "scientific_results": "Retained; no replay or retuning"
 }
