@@ -1,51 +1,62 @@
 # NH Applied | Reversible recto-label correction
 
-**Version 0.3.0 — MIT-licensed, CPU-oriented engineering contribution.**
+**v0.3.1 · MIT-licensed · CPU-based · TIFF, Zarr and OME-Zarr · VC3D renderer verified**
 
-NH Applied developed a topology-constrained local correction method for reviewing suspicious voxels in binary 3D recto annotations. The method estimates surrounding surface geometry, abstains on ambiguity, checks local connectivity, and proposes source-bound reversible sparse edits. It complements surface tracing, proofreading and virtual unwrapping workflows.
+NH Applied developed a practical local correction tool for improving the quality of 3D recto annotations used in virtual unwrapping. It estimates neighbouring surface geometry, checks local connectivity, abstains on ambiguity and returns reversible, source-bound sparse corrections instead of silently modifying the input.
 
-![Controlled validation across official scroll samples](validation_comparison.svg)
+![Controlled validation on official scroll data](validation_comparison.svg)
 
-## Scientific evidence
+## Measured improvements on official scroll data
 
-| Independently evaluated frozen validation | NH Applied exact recovery | Matched local reference | Incorrect clean edits |
+| Frozen validation | NH Applied exact recovery | Matched local reference | Incorrect edits on clean controls |
 |---|---:|---:|---:|
-| Plane-only, Scrolls 1 and 4 | 25/25 | 7/25 | 0/15 vs 9/15 |
-| Directional ridge, Scrolls 1 and 5 | 64/65 | 20/65 | 0/33 vs 21/33 |
-| Hybrid paired-site repair, Scrolls 1 and 5 | 27/44 | 15/44 | 0/25 both |
+| Plane correction — Scrolls 1 and 4 | 25/25 (100%) | 7/25 (28.0%) | 0/15 vs 9/15 |
+| Directional ridge — Scrolls 1 and 5 | 64/65 (98.5%) | 20/65 (30.8%) | 0/33 vs 21/33 |
+| Hybrid paired-site correction — Scrolls 1 and 5 | 27/44 (61.4%) | 15/44 (34.1%) | 0/25 for both |
 
-These separate controlled validation cohorts use official derived recto labels, with original data and matched reference methods. The ridge method also outperformed the original plane-only method on the same 65 trials (64/65 vs 39/65). Do not pool the different tasks. See [RESULTS.md](RESULTS.md) for full denominators, additional controls, residual errors and provenance.
+The ridge method also improved on the plane method on the same 65 trials (39/65 → 64/65). Hybrid correction reduced residual voxel disagreement from 96 to 60 (37.5%). Independent evaluators checked the controlled perturbation trials, matched comparisons, topology criteria, reversibility and source integrity. These are separate validation cohorts; see [Results](RESULTS.md) for denominators and evaluation scope.
+
+## Use the contribution
+
+The three methods run on a CPU without model weights or GPU requirements.
+
+| Interface | Input |
+|---|---|
+| `recto_review.py` | Binary multipage TIFF, plane method |
+| `recto_extensions.py` | TIFF and dense uncompressed Zarr v2 ZIP, all three methods |
+| `ome_review.py` | Local multiscale OME-Zarr (NGFF 0.4/Zarr v2), all three methods; raw, gzip, zlib and Blosc1 chunks |
+
+A reviewer supplies a suspect ZYX coordinate, or two adjacent sites for hybrid correction. Ridge uses aligned CT. Each method returns an auditable JSON proposal or explicit abstention, with before/after hashes and inverse edits. OME-Zarr also supports export of local original-label, corrected-label and CT preview volumes for the VC3D workflow.
 
 ## Quick start
 
-Python 3.11+ with Pillow and NumPy; operational qualification exercised Python 3.13.5, Pillow 12.3.0 and NumPy 2.3.5. The original TIFF CLI also passed the laboratory's Python 3.14.4/Pillow 12.1.1 tests.
+Python 3.11+ with Pillow and NumPy. The tests generate their own synthetic fixtures.
 
 ```sh
 python -m pip install -r requirements.txt
 python -B independent_demo_test.py
 python -B demo_extensions.py
+python -B demo_ome.py
 ```
 
-The independent portable extension suite passed **22/22** synthetic operational checks across plane, ridge and hybrid proposals on both TIFF and a defined Zarr v2 ZIP subset, including exact correction, reversal, clean abstention, chunk-boundary parity, refusal of invalid inputs and source immutability. These are operational tests, separate from scientific benchmark results.
+For Blosc1 coverage install the optional dependency in `requirements-ome-blosc.txt`; the full test also uses the system C Blosc1 library to generate independent compressed fixtures.
 
-## Use the methods
+The [TIFF/Zarr guide](EXTENSIONS.md) and [OME-Zarr/VC3D guide](OME_VC3D.md) include actual command examples, input contracts, output formats and coordinate mapping.
 
-The original `recto_review.py` remains unchanged and works with binary multipage TIFF. The new `recto_extensions.py` exposes all three frozen methods through one interface, accepting either TIFF or a dense, uncompressed Zarr v2 ZipStore. See [EXTENSIONS.md](EXTENSIONS.md) for commands and supported format details.
+## Verified VC3D workflow
 
-A supplied suspect coordinate (ZYX), its source SHA-256 and complete local context are required. Ridge also requires paired CT. Hybrid uses two axially adjacent queries. Output is a JSON proposal or explicit abstention, with source identity, old/new labels, local before/after hashes and inverse edits. Inputs are never modified. Review the proposal before applying to a derived copy.
+The official VC3D Linux headless renderer (f7756c7, 3 November 2026) successfully read and rendered all three exported local OME-Zarr volumes. It reproduced every expected pixel in the synthetic central 3×3 reference region: original labels **9/9**, corrected labels **9/9**, CT **9/9**. The source and preview stores remained unchanged.
 
-## OME-Zarr volume and VC3D preview extension
+[Run the VC3D demonstration](OME_VC3D.md#reproduce-the-vc3d-consumer-test) · [Exact consumer results](VC3D_QUALIFICATION.json)
 
-Version 0.3.0 adds a local NGFF 0.4 / Zarr v2 directory interface for all three frozen methods. The new interface supports explicit multiscale level selection, ZYX physical metadata, uncompressed, gzip, zlib and Blosc1 chunks, exact local input snapshots, and reversible edits. Optional before/corrected/CT previews use documented VC3D volume metadata and a separate source-to-local frame mapping. **48/48 independent synthetic operational checks passed**, including actual Blosc1 compressed bytes generated by the C library. No scientific benchmark was repeated.
+Operational qualification also covers the original TIFF CLI (10 checks), TIFF/Zarr extensions (22 checks), OME-Zarr interface (48 checks) and comparative image renderer (4 checks). These software checks are separate from the scientific experiments on official scroll data.
 
-See [OME_VC3D.md](OME_VC3D.md) for instructions and [OME_QUALIFICATION.json](OME_QUALIFICATION.json) for results. The VC3D-format export was byte-verified and independently read back, but the actual VC3D consumer runtime has not been executed. This is not a claim of universal OME-Zarr support, Zarr v3, mesh editing or live project integration.
+## Visual evidence and provenance
 
-## Comparative imagery
+The [comparative figure guide](RECREATE_FIGURES.md) provides the exact official source references and recorded cases for regenerating four-panel CT/label comparisons on Scrolls 1 and 4. Original source datasets are obtained directly from their publisher. [Data attribution](DATA_ATTRIBUTION.md) records the EduceLab-Scrolls and Vesuvius Challenge references.
 
-The public chart visualises independently measured real-data trial counts. [RECREATE_FIGURES.md](RECREATE_FIGURES.md) provides source links, exact sample hashes and a tested local renderer to reconstruct four-panel comparisons from retained Scroll 1 and Scroll 4 records. Original CT/label data and derived pixel panels are not redistributed. The renderer reconstructs recorded edits, not a new evaluation.
+## Evaluation scope
 
-## Scope
+The scientific measurements quantify recovery of controlled displacements in supplied derived recto labels, with task-matched local reference methods and clean controls. The tool is intended for local, reviewer-directed correction, not automatic natural-defect discovery, full-scroll segmentation, or physical recto ground truth. The qualified VC3D path is headless rendering of local preview volumes. Supported input subsets and coordinate requirements are specified in the interface guides.
 
-This contribution concerns controlled planted-displacement recovery at supplied sites on official derived annotations, not automated natural-error discovery or physical recto ground truth. The comparison is against task-matched local reference methods, not all production surface solvers. The ZIP reader supports its defined v2 subset and the directory interface supports the NGFF 0.4 subset described above. Arbitrary codecs, native VC3D consumer qualification, tifxyz mesh editing and full OME-Zarr coverage are not claimed. The frozen algorithms are unchanged.
-
-Data used in preparation were obtained from the EduceLab-Scrolls dataset and Vesuvius Challenge derived recto annotations. See [DATA_ATTRIBUTION.md](DATA_ATTRIBUTION.md) for official sources and citation. The MIT licence applies only to the original NH Applied contribution, not external datasets or unrelated software.
+[Contribution summary](CONTRIBUTION.md) · [MIT licence](LICENSE)

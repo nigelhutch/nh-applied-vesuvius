@@ -1,4 +1,4 @@
-# NH Applied: runnable correction extensions (v0.2.0)
+# NH Applied: runnable correction extensions
 
 The original plane-only TIFF interface remains unchanged. `recto_extensions.py` additionally exposes the exact frozen directional ridge and conservative hybrid paired-site algorithms, and a read-only Zarr v2 ZipStore input option for all three methods.
 
@@ -25,4 +25,4 @@ Compute input hashes using `sha256sum FILE` on Linux or `Get-FileHash FILE -Algo
 
 Zarr v2 root group in ZIP, 3D C-order uint8 arrays, dense complete uncompressed array chunks (ZIP container compression permitted), zero fill value, dot-separated chunk keys, no filters. Array paths are configurable. ZYX is explicit and contradictory `_ARRAY_DIMENSIONS` are refused. Only requested local chunks are decoded. Missing chunks, incompatible metadata, invalid bounds, nonbinary local labels and source hash mismatches fail closed.
 
-This is a deliberately scoped community-format reader, not a claim of arbitrary OME-Zarr, compressed Zarr, remote stores, tifxyz or native VC3D integration. The fixture writer uses the public Zarr v2 metadata/chunk convention; the test does not assert interoperability with an external Zarr library. No positive natural correction is claimed. The existing scientific results are from independently evaluated controlled perturbations on official derived annotations, not the operational fixtures. See RESULTS.md.
+This interface supports dense raw Zarr v2 ZIP arrays. For compressed multiscale OME-Zarr and the verified VC3D rendering workflow, use [OME_VC3D.md](OME_VC3D.md). Scientific evaluation is described in [RESULTS.md](RESULTS.md).

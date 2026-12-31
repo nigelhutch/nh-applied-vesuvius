@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "runtime": "f7756c7 2026-11-03",
+  "runtime_source": "https://github.com/ScrollPrize/villa/releases/download/stable/VC3D-f7756c7-2026-11-03-linux-x86_64.AppImage",
+  "runtime_sha256": "17d9f2649c5f42b76c39e4e09ec87412002f505577e48400693c477b581e9c05",
+  "platform": "Linux x86_64 CPU",
+  "scope": "Synthetic local OME-Zarr preview; actual official headless renderer and independent exact pixel oracle",
+  "render_tests": {
+    "before": {
+      "exit_code": 0,
+      "expected": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "sha256": "e859b73aa15a8cfdef75c02917ca4bc12af9b1f59bc5c5ea85196589815070ed",
+      "exact": true
+    },
+    "corrected": {
+      "exit_code": 0,
+      "expected": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "sha256": "8ec1576bd266d7ffa5c20ed6f07873bae4f94682552bf221831d793376d040bc",
+      "exact": true
+    },
+    "ct": {
+      "exit_code": 0,
+      "expected": [
+        [
+          95,
+          97,
+          99
+        ],
+        [
+          111,
+          113,
+          115
+        ],
+        [
+          127,
+          129,
+          131
+        ]
+      ],
+      "actual": [
+        [
+          95,
+          97,
+          99
+        ],
+        [
+          111,
+          113,
+          115
+        ],
+        [
+          127,
+          129,
+          131
+        ]
+      ],
+      "shape": [
+        3,
+        3
+      ],
+      "sha256": "d8d530e83d3c706e39d01aef73887356c5f006f94bcd4f23e0574409b6f99ba7",
+      "exact": true
+    }
+  },
+  "pixels_exact": 27,
+  "pixels_tested": 27,
+  "source_and_preview_unchanged": true,
+  "demo_sha256": "5f417f191594247463a971001cf9b5c03f970216042bb008bab2eefce64f7cb9",
+  "exporter_sha256": "3eb7876005fa3939ed4fbbd19f2f87fc9bb36346acae733eb6fcea7244db00a5",
+  "interface_qualification_exporter_sha256": "ba4af24c3324db4a57647569c5c6d983115ae322501be17798ef58b50fe41927",
+  "exporter_change": "Preview frame.json explanatory text only; volume export and correction algorithms unchanged."
+}
