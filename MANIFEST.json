@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "license": "MIT (original NH Applied contribution only)",
+  "files": {
+    ".gitignore": "702bf5c5785dd820c3f000446966d68af6467f159851abf19c9b7df59c1f6a91",
+    "DATA_ATTRIBUTION.md": "87a6182dae67c4c6620d8f16d66e11d16a5e6431fa243aecce863d3c0ef551ec",
+    "LICENSE": "21ec985614e99e70e30cdbabf677b72325f06b636b83a702c1871e8769302afd",
+    "README.md": "4a4ca82a616885bf22ef12d0c651e3322c8c69c70e68d9c475fc25dfff691512",
+    "RESULTS.md": "713ee7918620f3a78bac87cb8796314075c1374d2eab815b3f6b3faf3f473abb",
+    "independent_demo_test.py": "7109ad093ab3f274de40abd225b26c502a99b066a0aab1ddc9888eac1ac5792c",
+    "plane_frozen.py": "366791a200367dbe390ae396c4fd2829a3d9f9b34cc8da72b9e15a3bd5e4410c",
+    "recto_review.py": "11c1df5db2764cfb1177ec86511f23bd2ad8ee79e88001787668490006ff9314",
+    "requirements.txt": "afef94cb54188a888fb6b5b25f2997dc269414d0f5523f00b734ed9b0e3020ad",
+    "topology_frozen.py": "e9244072fb569dc9c843f8bffb5317e195dee05c9b98c9927982c9e3db5cd758"
+  },
+  "frozen_core_source_sha256": {
+    "recto_review.py": "11c1df5db2764cfb1177ec86511f23bd2ad8ee79e88001787668490006ff9314",
+    "plane_frozen.py": "366791a200367dbe390ae396c4fd2829a3d9f9b34cc8da72b9e15a3bd5e4410c",
+    "topology_frozen.py": "e9244072fb569dc9c843f8bffb5317e195dee05c9b98c9927982c9e3db5cd758"
+  },
+  "test_adaptation": "Only temporary output location changed; original test criteria unchanged."
+}
